@@ -721,7 +721,7 @@ body.dark .sh-fb{background:rgba(24,119,242,.15);color:#1877F2}
 
 
 </head>
-<body class="dark">
+<body>
 
 <div id="splash">
   <video id="splashVid" autoplay muted playsinline loop></video>
@@ -779,6 +779,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')skipIntro();
 <div class="sov" id="sov" onclick="closeSide()"></div>
 <div class="smenu" id="smenu" role="region" aria-label="މެނޫ" inert>
   <div class="menu-panel">
+  <button type="button" class="menu-brand" aria-label="ފީއަލި ހޯމް" onclick="goHome()"><img id="menuLogoImg" src="./logo.png" alt=""><span id="menuLogoTxt" hidden>ފީއަލި</span></button>
   <button type="button" class="sm-cls" aria-label="މެނޫ ބަންދުކުރައްވާ" onclick="closeSide()">✕</button>
   <form class="sm-srch" role="search" onsubmit="event.preventDefault(); searchFromMenu()"><div class="sm-sri"><input type="search" id="smQ" aria-label="ހަބަރު ހޯދާ" placeholder="ހޯދާ..."><button type="submit" aria-label="ހޯދާ"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button></div></form>
   <nav class="sm-body" aria-labelledby="menuCategoryTitle">
@@ -803,10 +804,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')skipIntro();
   </section>
   </div>
 </div>
-<div class="wrap masthead-ad"><div id="adSlot-top" class="ad-slot-wrap" style="display:none"></div></div>
 <header class="masthead">
   <div class="masthead-inner">
     <button type="button" class="hlogo" aria-label="ފީއަލި ހޯމް" onclick="goHome()"><span class="dot" id="hDot"></span><img id="hLogoImg" alt=""><span class="wm" id="hLogoTxt">ފީއަލި</span></button>
+    <div class="masthead-social sm-socs" id="mastheadSocial"></div>
     <nav class="dk" id="dkNav" aria-label="ދާއިރާ">
       <button type="button" class="on" data-cat="" aria-current="page" onclick="goHome()">ހޯމް</button>
       <button type="button" data-cat="news" onclick="setF('news')">ހަބަރު</button>
@@ -826,6 +827,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')skipIntro();
     </div>
   </div>
 </header>
+<div class="wrap masthead-ad"><div id="adSlot-top" class="ad-slot-wrap" style="display:none"></div></div>
 <main id="homePage">
 
   <div class="wrap">
@@ -1258,7 +1260,7 @@ get(ref(db,'settings/nameFont')).then(s=>{if(!s.exists())return;const f=s.val();
 
 get(ref(db,'settings/logo')).then(s=>{if(!s.exists())return;const l=s.val();const src=typeof l==='string'?l:(l.data||l.url||'');if(src)applyLogo(src);});
 get(ref(db,'settings/siteName')).then(s=>{if(!s.exists())return;const v=s.val();if(!v.name)return;['hLogoTxt','ftLogoTxt','spLogoTxt','heroLoadTxt'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=v.name;if(v.color)el.style.color=v.color;if(v.size)el.style.fontSize=Math.min(v.size,36)+'px';}});document.title=v.name;});
-function applyLogo(src){const ids=[['hLogoImg','hLogoTxt','visible'],['spLogoImg','spLogoTxt','visible'],['ftLogoImg','ftLogoTxt','ftvis'],['artPgLogoImg','artPgLogoTxt','vis']];var heroLogo=document.getElementById('heroLoadLogo');var heroTxt=document.getElementById('heroLoadTxt');if(heroLogo){heroLogo.src=src;heroLogo.style.display='block';}if(heroTxt)heroTxt.style.display='none';const hDot=document.getElementById('hDot');if(hDot)hDot.style.display='none';ids.forEach(([ii,ti,cl])=>{const i=document.getElementById(ii);const t=document.getElementById(ti);if(i){i.src=src;i.classList.add(cl);i.style.display='block';}if(t){t.style.display='none';}});}
+function applyLogo(src){const ids=[['hLogoImg','hLogoTxt','visible'],['menuLogoImg','menuLogoTxt','visible'],['spLogoImg','spLogoTxt','visible'],['ftLogoImg','ftLogoTxt','ftvis'],['artPgLogoImg','artPgLogoTxt','vis']];var heroLogo=document.getElementById('heroLoadLogo');var heroTxt=document.getElementById('heroLoadTxt');if(heroLogo){heroLogo.src=src;heroLogo.style.display='block';}if(heroTxt)heroTxt.style.display='none';const hDot=document.getElementById('hDot');if(hDot)hDot.style.display='none';ids.forEach(([ii,ti,cl])=>{const i=document.getElementById(ii);const t=document.getElementById(ti);if(i){i.src=src;i.classList.add(cl);i.style.display='block';}if(t){t.style.display='none';}});}
 get(ref(db,'settings/introVideo')).then(s=>{if(!s.exists()){try{localStorage.removeItem('feeali_intro');}catch(e){}if(!window._splashDone){const sp=document.getElementById('splash');if(sp)sp.style.display='none';document.body.style.overflow='';}return;}const data=s.val();const url=typeof data==='string'?data:(data.url||'');const dur=(typeof data==='object'&&data.duration)||5;if(!url){try{localStorage.removeItem('feeali_intro');}catch(e){}if(!window._splashDone){const sp=document.getElementById('splash');if(sp)sp.style.display='none';document.body.style.overflow='';}return;}try{localStorage.setItem('feeali_intro',JSON.stringify({url,dur}));}catch(e){}if(!window._splashDone&&!document.getElementById('splash').classList.contains('on'))startVideoSplash(url,dur*1000);}).catch(()=>{if(!window._splashDone){const sp=document.getElementById('splash');if(sp)sp.style.display='none';document.body.style.overflow='';}});
 onValue(ref(db,'articles'),s=>{arts=[];if(s.exists())s.forEach(c=>{const a=c.val();if(a.published)arts.push({id:c.key,...a});});arts.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));render();});
 onValue(ref(db,'videos'),s=>{vids=[];if(s.exists())s.forEach(c=>vids.push({id:c.key,...c.val()}));renderVids();buildVidStrip();});
@@ -1367,7 +1369,16 @@ function renderGal(){var g=document.getElementById('galGrid');if(!gal.length){g.
 window.openAlbumLb=function(albumKey){var filtered=gal.filter(function(i){return i.album===albumKey||((i.category||'').trim()===albumKey.trim());});if(!filtered.length){var albInfo=albums[albumKey];if(albInfo){filtered=gal.filter(i=>i.album===albumKey);}if(!filtered.length)filtered=gal.filter(i=>(i.category||'').trim()===albumKey.trim());}if(!filtered.length)return;galLbImgs=filtered.map(i=>({src:i.imageUrl||'',cap:i.caption||'',cat:i.category||''}));lbIdx=0;var grid=document.getElementById('lbGrid');grid.innerHTML='';var albInfo=albums[albumKey];var albName=albInfo?albInfo.name:(filtered[0]&&filtered[0].category?filtered[0].category:albumKey);filtered.forEach(function(img,i){var thumb=document.createElement('div');thumb.className='lb-thumb'+(i===0?' active':'');thumb.id='lbt'+i;var tImg=document.createElement('img');tImg.alt='';tImg.draggable=false;tImg.oncontextmenu=function(){return false;};thumb.appendChild(tImg);(function(idx){thumb.onclick=function(){openSingle(idx);};})(i);grid.appendChild(thumb);setLazyImg(tImg,img.imageUrl||'');tImg.onload=function(){tImg.classList.add('loaded');};});document.getElementById('lbBarTitle').textContent=albName;document.getElementById('lbCount').textContent=filtered.length+' ފޮޓޯ';document.getElementById('lb').classList.add('op');document.body.style.overflow='hidden';openSingle(0);};
 function renderSoc(){const g=document.getElementById('socGrid');if(!socs.length){g.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="ei">📱</div>ސޯޝަލް ނެތް</div>';return;}g.innerHTML=socs.slice(0,8).map(s=>{const pf=(s.platform||'').toLowerCase();const ico=SICONS[pf]||'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>';return`<a href="${e(s.url)}" target="_blank" rel="noopener" class="scard ${SCLS[pf]||'fb'}"><div class="sico">${ico}</div><div class="sname">${e(s.name||SLBL[pf]||s.platform)}</div>${s.handle?'<div class="shandle">'+e(s.handle)+'</div>':''}<div class="sfol">Follow</div></a>`;}).join('');}
 function buildFtSoc(){const el=document.getElementById('ftSoc');if(!el)return;el.innerHTML=socs.map(s=>{const pf=(s.platform||'').toLowerCase();const ico=SICONS[pf]||'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>';return`<a href="${e(s.url)}" target="_blank" rel="noopener" title="${e(s.name||s.platform)}">${ico}</a>`;}).join('');}
-function buildSmSoc(){const el=document.getElementById('smSocs');if(!el)return;el.innerHTML=socs.slice(0,6).map(s=>{const pf=(s.platform||'').toLowerCase();const ico=SICONS[pf]||'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>';return`<a href="${e(s.url)}" target="_blank" rel="noopener" class="sm-soc">${ico}</a>`;}).join('');}
+function buildSmSoc(){
+  const links = socs.slice(0, 6).map(social => {
+    const platform = (social.platform || '').toLowerCase();
+    const label = social.name || SLBL[platform] || social.platform || 'Social media';
+    const icon = SICONS[platform] || '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>';
+    return `<a href="${e(social.url)}" target="_blank" rel="noopener" aria-label="${e(label)}" class="sm-soc">${icon}</a>`;
+  }).join('');
+  document.getElementById('smSocs').innerHTML = links;
+  document.getElementById('mastheadSocial').innerHTML = links;
+}
 function buildExtraNav(){
   const extra = document.getElementById('dkExtra');
   extra.replaceChildren(...Object.values(custCatsData).map(category => {
@@ -1709,8 +1720,8 @@ window.toggleDark = function(){
   try { localStorage.setItem('feeali_dark', isDark ? '1' : '0'); } catch {}
 };
 
-let useDarkTheme = true;
-try { useDarkTheme = localStorage.getItem('feeali_dark') !== '0'; } catch {}
+let useDarkTheme = false;
+try { useDarkTheme = localStorage.getItem('feeali_dark') === '1'; } catch {}
 applyTheme(useDarkTheme);
 function syncCategoryNav(category){
   document.querySelectorAll('#dkNav [data-cat], .sm-cat-item[data-cat]').forEach(item => {
@@ -1782,15 +1793,32 @@ window.searchFromMenu = function(){
 };
 let menuTrigger = null;
 let overflowBeforeMenu = '';
+const mobileMenu = window.matchMedia('(max-width: 760px)');
 
 function positionMenu(){
   if(!menuTrigger) return;
+  const menu = document.getElementById('smenu');
+  menu.setAttribute('role', mobileMenu.matches ? 'dialog' : 'region');
+  if(mobileMenu.matches) menu.setAttribute('aria-modal', 'true');
+  else menu.removeAttribute('aria-modal');
   const header = menuTrigger.closest('.masthead, #artPgHeader');
   document.getElementById('site').style.setProperty('--menu-top', Math.max(0, header.getBoundingClientRect().bottom) + 'px');
 }
 
 window.addEventListener('resize', positionMenu);
 window.addEventListener('scroll', positionMenu, {passive:true});
+document.getElementById('smenu').addEventListener('keydown', event => {
+  if(event.key !== 'Tab' || !menuTrigger || !mobileMenu.matches) return;
+  const focusable = Array.from(event.currentTarget.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled)'))
+    .filter(element => element.getClientRects().length > 0);
+  const first = focusable[0];
+  const last = focusable.at(-1);
+  const edge = event.shiftKey ? first : last;
+  if(document.activeElement === edge){
+    event.preventDefault();
+    (event.shiftKey ? last : first)?.focus();
+  }
+});
 
 window.toggleSide = function(trigger){
   if(menuTrigger){
@@ -1825,6 +1853,8 @@ window.closeSide = function(restoreFocus = true){
   const menu = document.getElementById('smenu');
   menu.classList.remove('op');
   menu.inert = true;
+  menu.setAttribute('role', 'region');
+  menu.removeAttribute('aria-modal');
   document.getElementById('sov').classList.remove('op');
   menuTrigger.classList.remove('op');
   menuTrigger.setAttribute('aria-expanded', 'false');
